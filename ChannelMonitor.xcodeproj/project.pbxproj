@@ -1,0 +1,303 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		BF4302C22F87CA61002AF6C0 /* EmailService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF4302C12F87CA61002AF6C0 /* EmailService.swift */; };
+		CM000001 /* ChannelMonitorApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100001 /* ChannelMonitorApp.swift */; };
+		CM000002 /* Channel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100002 /* Channel.swift */; };
+		CM000003 /* NewAPIClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100003 /* NewAPIClient.swift */; };
+		CM000004 /* ChannelStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100004 /* ChannelStore.swift */; };
+		CM000005 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100005 /* DashboardView.swift */; };
+		CM000006 /* ChannelFormView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100006 /* ChannelFormView.swift */; };
+		CM000007 /* Profile.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100008 /* Profile.swift */; };
+		CM000008 /* SidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100009 /* SidebarView.swift */; };
+		CM000009 /* DetectionResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100010 /* DetectionResult.swift */; };
+		CM000010 /* ModelDetector.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100011 /* ModelDetector.swift */; };
+		CM000011 /* DetectionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100012 /* DetectionView.swift */; };
+		CM000012 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100013 /* AppSettings.swift */; };
+		CM000013 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100014 /* SettingsView.swift */; };
+		CM000014 /* HealthChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100015 /* HealthChecker.swift */; };
+		CM000015 /* SiteChannel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100016 /* SiteChannel.swift */; };
+		CM000016 /* SiteChannelsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CM100017 /* SiteChannelsView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		BF4302C12F87CA61002AF6C0 /* EmailService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailService.swift; sourceTree = "<group>"; };
+		CM100001 /* ChannelMonitorApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelMonitorApp.swift; sourceTree = "<group>"; };
+		CM100002 /* Channel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Channel.swift; sourceTree = "<group>"; };
+		CM100003 /* NewAPIClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NewAPIClient.swift; sourceTree = "<group>"; };
+		CM100004 /* ChannelStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelStore.swift; sourceTree = "<group>"; };
+		CM100005 /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		CM100006 /* ChannelFormView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChannelFormView.swift; sourceTree = "<group>"; };
+		CM100007 /* ChannelMonitor.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ChannelMonitor.entitlements; sourceTree = "<group>"; };
+		CM100008 /* Profile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Profile.swift; sourceTree = "<group>"; };
+		CM100009 /* SidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SidebarView.swift; sourceTree = "<group>"; };
+		CM100010 /* DetectionResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectionResult.swift; sourceTree = "<group>"; };
+		CM100011 /* ModelDetector.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelDetector.swift; sourceTree = "<group>"; };
+		CM100012 /* DetectionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetectionView.swift; sourceTree = "<group>"; };
+		CM100013 /* AppSettings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		CM100014 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		CM100015 /* HealthChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthChecker.swift; sourceTree = "<group>"; };
+		CM100016 /* SiteChannel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteChannel.swift; sourceTree = "<group>"; };
+		CM100017 /* SiteChannelsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SiteChannelsView.swift; sourceTree = "<group>"; };
+		CM200001 /* ChannelMonitor.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ChannelMonitor.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		CM300001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		CM400001 = {
+			isa = PBXGroup;
+			children = (
+				CM400002 /* ChannelMonitor */,
+				CM400006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		CM400002 /* ChannelMonitor */ = {
+			isa = PBXGroup;
+			children = (
+				CM100001 /* ChannelMonitorApp.swift */,
+				CM400003 /* Models */,
+				CM400004 /* Services */,
+				CM400005 /* Views */,
+				CM100007 /* ChannelMonitor.entitlements */,
+			);
+			path = ChannelMonitor;
+			sourceTree = "<group>";
+		};
+		CM400003 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				CM100002 /* Channel.swift */,
+				CM100008 /* Profile.swift */,
+				CM100010 /* DetectionResult.swift */,
+				CM100016 /* SiteChannel.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		CM400004 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BF4302C12F87CA61002AF6C0 /* EmailService.swift */,
+				CM100003 /* NewAPIClient.swift */,
+				CM100004 /* ChannelStore.swift */,
+				CM100011 /* ModelDetector.swift */,
+				CM100013 /* AppSettings.swift */,
+				CM100015 /* HealthChecker.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		CM400005 /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				CM100005 /* DashboardView.swift */,
+				CM100006 /* ChannelFormView.swift */,
+				CM100009 /* SidebarView.swift */,
+				CM100012 /* DetectionView.swift */,
+				CM100014 /* SettingsView.swift */,
+				CM100017 /* SiteChannelsView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		CM400006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				CM200001 /* ChannelMonitor.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		CM500001 /* ChannelMonitor */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = CM700002 /* Build configuration list for PBXNativeTarget "ChannelMonitor" */;
+			buildPhases = (
+				CM600001 /* Sources */,
+				CM300001 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChannelMonitor;
+			productName = ChannelMonitor;
+			productReference = CM200001 /* ChannelMonitor.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		CM500002 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1540;
+				LastUpgradeCheck = 1540;
+			};
+			buildConfigurationList = CM700001 /* Build configuration list for PBXProject "ChannelMonitor" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"zh-Hans",
+				Base,
+			);
+			mainGroup = CM400001;
+			productRefGroup = CM400006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				CM500001 /* ChannelMonitor */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		CM600001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CM000001 /* ChannelMonitorApp.swift in Sources */,
+				CM000002 /* Channel.swift in Sources */,
+				CM000007 /* Profile.swift in Sources */,
+				CM000003 /* NewAPIClient.swift in Sources */,
+				CM000004 /* ChannelStore.swift in Sources */,
+				CM000005 /* DashboardView.swift in Sources */,
+				CM000006 /* ChannelFormView.swift in Sources */,
+				CM000008 /* SidebarView.swift in Sources */,
+				CM000009 /* DetectionResult.swift in Sources */,
+				BF4302C22F87CA61002AF6C0 /* EmailService.swift in Sources */,
+				CM000010 /* ModelDetector.swift in Sources */,
+				CM000011 /* DetectionView.swift in Sources */,
+				CM000012 /* AppSettings.swift in Sources */,
+				CM000013 /* SettingsView.swift in Sources */,
+				CM000014 /* HealthChecker.swift in Sources */,
+				CM000015 /* SiteChannel.swift in Sources */,
+				CM000016 /* SiteChannelsView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		CM800001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CM800002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		CM800003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ChannelMonitor/ChannelMonitor.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.channelmonitor.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CM800004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ChannelMonitor/ChannelMonitor.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				INFOPLIST_KEY_NSMainStoryboardFile = "";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.channelmonitor.app;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		CM700001 /* Build configuration list for PBXProject "ChannelMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CM800001 /* Debug */,
+				CM800002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		CM700002 /* Build configuration list for PBXNativeTarget "ChannelMonitor" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CM800003 /* Debug */,
+				CM800004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = CM500002 /* Project object */;
+}
