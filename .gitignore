@@ -6,3 +6,10 @@ xcuserdata/
 *.xcscmblueprint
 DerivedData/
 build/
+
+# Node.js
+node_modules/
+dist/
+.env
+*.db
+*.sqlite

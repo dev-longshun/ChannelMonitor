@@ -1,0 +1,74 @@
+@import "tailwindcss";
+
+@theme {
+  /* Shiro-inspired color tokens */
+  --color-paper: #ffffff;
+  --color-ink: #2b3036;
+  --color-seal: #b0171a;
+  --color-soft-border: rgba(17, 24, 39, 0.06);
+  --color-focus-ring: rgba(31, 35, 40, 0.18);
+
+  --color-text-heading: #1a1a2e;
+  --color-text-body: #2b3036;
+  --color-text-muted: #6b7280;
+  --color-text-subtle: #9ca3af;
+  --color-text-faint: #d1d5db;
+
+  --color-border-strong: rgba(17, 24, 39, 0.12);
+  --color-border-decorative: rgba(17, 24, 39, 0.08);
+
+  --color-bg-panel: rgba(255, 255, 255, 0.95);
+  --color-bg-inset: rgba(0, 0, 0, 0.03);
+}
+
+/* Dark mode overrides */
+.dark {
+  --color-paper: #1f1e1d;
+  --color-ink: #d4d0cc;
+  --color-seal: #d4453a;
+  --color-soft-border: rgba(200, 195, 190, 0.03);
+  --color-focus-ring: rgba(200, 195, 190, 0.18);
+
+  --color-text-heading: #e8e5e1;
+  --color-text-body: #b0ada9;
+  --color-text-muted: #807d7a;
+  --color-text-subtle: #615e5b;
+  --color-text-faint: #33312f;
+
+  --color-border-strong: #33312f;
+  --color-border-decorative: rgba(51, 51, 51, 0.6);
+
+  --color-bg-panel: rgba(30, 30, 30, 0.92);
+  --color-bg-inset: rgba(51, 51, 51, 0.4);
+}
+
+/* Base styles */
+body {
+  background-color: var(--color-paper);
+  color: var(--color-text-body);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(43, 48, 54, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(43, 48, 54, 0.4);
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(200, 200, 200, 0.18);
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 200, 200, 0.32);
+}
