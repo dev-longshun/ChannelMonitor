@@ -84,4 +84,5 @@ export interface AppSettings {
   emailNotifyEnabled: boolean;
   smtpUsername: string;
   smtpAuthCode: string;
+  hiddenSiteCols: string[];
 }

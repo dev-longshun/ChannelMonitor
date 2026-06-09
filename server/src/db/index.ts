@@ -1,1 +1,1 @@
-export { getDB, closeDB } from './database.js';
+export { getDB, closeDB, mapChannel, mapProfile } from './database.js';

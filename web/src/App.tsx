@@ -1,88 +1,178 @@
-import { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom';
-import Dashboard from './pages/Dashboard';
-import Channels from './pages/Channels';
-import Settings from './pages/Settings';
+import { useState, useEffect, useCallback } from 'react';
+import { QueryClient, QueryClientProvider, useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { api } from './api/client';
+import Sidebar from './components/Sidebar';
+import DashboardView from './pages/DashboardView';
+import SiteChannelsView from './pages/SiteChannelsView';
+import SettingsView from './pages/SettingsView';
+import './index.css';
 
-function App() {
+export interface Profile {
+  id: string;
+  name: string;
+  icon: string;
+  siteURL: string;
+  siteUsername: string;
+  sitePassword: string;
+}
+
+export interface Channel {
+  id: string;
+  profileId: string;
+  name: string;
+  url: string;
+  username: string;
+  password: string;
+  userId: number;
+  apiKey: string;
+  priceCNYPerUSD: number;
+  sonnetScore: number;
+  opusScore: number;
+  quota: number;
+  lastChecked: string | null;
+  error: string | null;
+}
+
+export interface SiteChannel {
+  id: number;
+  profileId: string;
+  name: string;
+  baseURL: string;
+  status: number;
+  models: string;
+  group: string;
+  usedQuota: number;
+  todayUsedQuota: number;
+  rolling24hQuota: number;
+  linkedChannelId: string | null;
+}
+
+export interface AppSettings {
+  autoRefreshEnabled: boolean;
+  autoRefreshIntervalMinutes: number;
+  healthCheckEnabled: boolean;
+  healthCheckIntervalSeconds: number;
+  sellPriceCNYPerUSD: number;
+  autoDisableEnabled: boolean;
+  autoDisableThresholdCNY: number;
+  emailNotifyEnabled: boolean;
+  smtpUsername: string;
+  smtpAuthCode: string;
+  hiddenSiteCols: string[];
+}
+
+const DEFAULT_SETTINGS: AppSettings = {
+  autoRefreshEnabled: false,
+  autoRefreshIntervalMinutes: 5,
+  healthCheckEnabled: false,
+  healthCheckIntervalSeconds: 60,
+  sellPriceCNYPerUSD: 0.3,
+  autoDisableEnabled: false,
+  autoDisableThresholdCNY: 10,
+  emailNotifyEnabled: false,
+  smtpUsername: '',
+  smtpAuthCode: '',
+  hiddenSiteCols: [],
+};
+
+function AppInner() {
+  const queryClient = useQueryClient();
   const [dark, setDark] = useState(() => {
-    if (typeof window !== 'undefined') {
-      const saved = localStorage.getItem('theme');
-      if (saved) return saved === 'dark';
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    return false;
+    const saved = localStorage.getItem('theme');
+    if (saved) return saved === 'dark';
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
   });
+  const [selectedProfileId, setSelectedProfileId] = useState<string | null>(null);
+  const [showSiteChannels, setShowSiteChannels] = useState(false);
+  const [showSettings, setShowSettings] = useState(false);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', dark);
     localStorage.setItem('theme', dark ? 'dark' : 'light');
   }, [dark]);
 
-  return (
-    <BrowserRouter>
-      <div className="flex h-screen bg-paper text-ink">
-        {/* Sidebar */}
-        <aside className="w-56 bg-bg-panel border-r border-border-decorative flex flex-col">
-          <div className="p-5 border-b border-border-decorative flex items-center justify-between">
-            <div>
-              <h1 className="text-lg font-semibold tracking-tight text-text-heading">
-                ChannelMonitor
-              </h1>
-              <p className="text-xs text-text-subtle mt-0.5">Cloud Edition</p>
-            </div>
-            <button
-              onClick={() => setDark(!dark)}
-              className="p-1.5 rounded-md text-text-muted hover:text-ink hover:bg-bg-inset transition-colors"
-              aria-label="Toggle theme"
-            >
-              {dark ? (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                </svg>
-              ) : (
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                </svg>
-              )}
-            </button>
-          </div>
-          <nav className="flex-1 p-3 space-y-1">
-            <SidebarLink to="/" label="Dashboard" />
-            <SidebarLink to="/channels" label="Channels" />
-            <SidebarLink to="/settings" label="Settings" />
-          </nav>
-        </aside>
+  const { data: profiles = [] } = useQuery<Profile[]>({
+    queryKey: ['profiles'],
+    queryFn: () => api.profiles.list() as Promise<Profile[]>,
+  });
 
-        {/* Main content */}
-        <main className="flex-1 overflow-auto p-6">
-          <Routes>
-            <Route path="/" element={<Dashboard />} />
-            <Route path="/channels" element={<Channels />} />
-            <Route path="/settings" element={<Settings />} />
-          </Routes>
-        </main>
-      </div>
-    </BrowserRouter>
+  const { data: allChannels = [] } = useQuery<Channel[]>({
+    queryKey: ['channels'],
+    queryFn: () => api.channels.list() as Promise<Channel[]>,
+  });
+
+  const { data: settingsRaw } = useQuery({
+    queryKey: ['settings'],
+    queryFn: () => api.settings.get() as Promise<Record<string, unknown>>,
+  });
+
+  const settings: AppSettings = { ...DEFAULT_SETTINGS, ...(settingsRaw as Partial<AppSettings>) };
+
+  // Auto-select first profile
+  useEffect(() => {
+    if (profiles.length > 0 && !selectedProfileId) {
+      setSelectedProfileId(profiles[0].id);
+    }
+  }, [profiles, selectedProfileId]);
+
+  const currentChannels = allChannels.filter(c => c.profileId === selectedProfileId);
+  const currentProfile = profiles.find(p => p.id === selectedProfileId) || null;
+
+  const invalidate = useCallback((...keys: string[]) => {
+    keys.forEach(k => queryClient.invalidateQueries({ queryKey: [k] }));
+  }, [queryClient]);
+
+  return (
+    <div className="flex h-screen bg-paper text-ink">
+      <Sidebar
+        profiles={profiles}
+        selectedProfileId={selectedProfileId}
+        onSelectProfile={setSelectedProfileId}
+        showSiteChannels={showSiteChannels}
+        onToggleView={setShowSiteChannels}
+        onOpenSettings={() => setShowSettings(true)}
+        dark={dark}
+        onToggleDark={() => setDark(!dark)}
+        onProfilesChanged={() => invalidate('profiles')}
+      />
+
+      <main className="flex-1 overflow-auto">
+        {showSiteChannels ? (
+          <SiteChannelsView
+            profile={currentProfile}
+            channels={currentChannels}
+            settings={settings}
+            onChanged={() => invalidate('channels', 'siteChannels')}
+          />
+        ) : (
+          <DashboardView
+            channels={currentChannels}
+            profileId={selectedProfileId}
+            settings={settings}
+            onChanged={() => invalidate('channels')}
+          />
+        )}
+      </main>
+
+      {showSettings && (
+        <SettingsView
+          settings={settings}
+          onClose={() => setShowSettings(false)}
+          onChanged={() => invalidate('settings')}
+        />
+      )}
+    </div>
   );
 }
 
-function SidebarLink({ to, label }: { to: string; label: string }) {
+const queryClient = new QueryClient({
+  defaultOptions: { queries: { refetchOnWindowFocus: false, retry: 1 } },
+});
+
+export default function App() {
   return (
-    <NavLink
-      to={to}
-      end={to === '/'}
-      className={({ isActive }) =>
-        `block px-3 py-2 rounded-md text-sm transition-colors ${
-          isActive
-            ? 'bg-bg-inset text-text-heading font-medium'
-            : 'text-text-muted hover:bg-bg-inset hover:text-ink'
-        }`
-      }
-    >
-      {label}
-    </NavLink>
+    <QueryClientProvider client={queryClient}>
+      <AppInner />
+    </QueryClientProvider>
   );
 }
-
-export default App;

@@ -1,5 +1,6 @@
 import Database from 'better-sqlite3';
 import path from 'node:path';
+import type { Channel, Profile } from '../models/types.js';
 
 const DB_PATH = process.env.DB_PATH || path.join(process.cwd(), 'data', 'channel-monitor.db');
 
@@ -76,4 +77,39 @@ export function closeDB(): void {
   if (db) {
     db.close();
   }
+}
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+export function mapChannel(row: any): Channel {
+  return {
+    id: row.id,
+    profileId: row.profile_id,
+    name: row.name,
+    url: row.url,
+    username: row.username,
+    password: row.password,
+    userId: row.user_id,
+    apiKey: row.api_key,
+    priceCNYPerUSD: row.price_cny_per_usd,
+    sonnetScore: row.sonnet_score,
+    opusScore: row.opus_score,
+    quota: row.quota,
+    lastChecked: row.last_checked,
+    error: row.error,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
+}
+
+export function mapProfile(row: any): Profile {
+  return {
+    id: row.id,
+    name: row.name,
+    icon: row.icon,
+    siteURL: row.site_url,
+    siteUsername: row.site_username,
+    sitePassword: row.site_password,
+    createdAt: row.created_at,
+    updatedAt: row.updated_at,
+  };
 }

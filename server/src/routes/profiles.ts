@@ -1,13 +1,13 @@
 import { Router } from 'express';
-import { getDB } from '../db/index.js';
+import { getDB, mapProfile } from '../db/index.js';
 
 const router = Router();
 
 // GET /api/profiles
 router.get('/', (_req, res) => {
   const db = getDB();
-  const profiles = db.prepare('SELECT * FROM profiles ORDER BY created_at DESC').all();
-  res.json(profiles);
+  const rows = db.prepare('SELECT * FROM profiles ORDER BY created_at DESC').all();
+  res.json(rows.map(mapProfile));
 });
 
 // POST /api/profiles
